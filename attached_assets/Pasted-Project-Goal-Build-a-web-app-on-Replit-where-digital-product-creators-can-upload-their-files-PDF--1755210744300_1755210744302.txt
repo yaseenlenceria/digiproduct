@@ -1,0 +1,188 @@
+Project Goal
+
+Build a web app on Replit where digital product creators can upload their files (PDF, image, video), and the app will:
+
+Protect them with a license (watermark + metadata)
+
+Generate unique download links for each buyer
+
+Track downloads & allow revocation
+
+🛠 Tech Stack (Replit Compatible)
+
+Backend: Python + Flask (easiest for MVP, works perfectly on Replit)
+
+Frontend: HTML, TailwindCSS (for clean UI), optional JS interactivity
+
+Database: SQLite (local) → can move to Supabase for production
+
+File Storage: Replit filesystem for MVP → move to Supabase Storage or AWS S3 for production
+
+Libraries:
+
+PDFs → PyPDF2, reportlab
+
+Images → Pillow
+
+Videos → ffmpeg (install via apt in Replit)
+
+Auth → Flask-Login or Firebase Auth for simplicity
+
+Payments → Stripe API (or LemonSqueezy if Stripe not available)
+
+📂 App Structure
+license-lock/
+│
+├── main.py               # Flask app entry point
+├── templates/            # HTML files
+│   ├── index.html
+│   ├── dashboard.html
+│   ├── upload.html
+│   ├── buyer_link.html
+│
+├── static/               # CSS/JS files
+│   ├── styles.css
+│   ├── script.js
+│
+├── uploads/              # Temporary file storage (local)
+├── protected/            # Protected (watermarked) files
+├── database.db           # SQLite database
+├── requirements.txt      # Dependencies
+└── README.md             # Documentation
+
+🔄 App Flow
+1. Creator signs up & logs in
+
+Auth handled by Flask-Login or Firebase Auth.
+
+Store user ID, email, hashed password in users table.
+
+2. Creator uploads a file
+
+Upload form sends file to /upload endpoint.
+
+File temporarily stored in /uploads.
+
+3. Buyer details entered
+
+Creator enters buyer’s name + email before generating a link.
+
+These details are stored in the licenses table.
+
+4. License Lock applies protection
+
+Depending on file type:
+
+PDF: Add footer text “Licensed to: Buyer Name (email@example.com)”
+
+Image: Overlay watermark in bottom-right.
+
+Video: Burn text watermark with ffmpeg.
+
+5. Secure link is generated
+
+Unique URL → /download/<license_id>/<token>
+
+Token is random, stored in DB with expiry date.
+
+6. Buyer downloads
+
+Buyer clicks secure link.
+
+System checks:
+
+License validity
+
+Expiry date
+
+Download count limit
+
+File served → Download event logged (IP, timestamp, user agent).
+
+7. Creator Dashboard
+
+View all buyers, download counts, IP logs.
+
+Revoke licenses with one click.
+
+📊 Database Schema
+users table
+id	name	email	password_hash
+licenses table
+
+| id | creator_id | buyer_name | buyer_email | file_name | token | expiry_date | status |
+
+downloads table
+
+| id | license_id | ip_address | user_agent | timestamp |
+
+💳 Payment Flow
+
+Creator signs up for License Lock account.
+
+They connect Stripe API key (for their own sales) or you integrate your Stripe for “pay-per-file” model.
+
+After payment → webhook triggers file protection + link generation.
+
+🚀 MVP Development Steps on Replit
+Phase 1 — Base App
+
+Setup Flask routes (/, /signup, /login, /dashboard).
+
+Implement file upload system.
+
+Connect SQLite DB.
+
+Phase 2 — File Protection
+
+Write Python functions:
+
+protect_pdf(file_path, buyer_name, buyer_email)
+
+protect_image(file_path, buyer_name, buyer_email)
+
+protect_video(file_path, buyer_name, buyer_email)
+
+Save protected file in /protected.
+
+Phase 3 — Licensing System
+
+Generate token (uuid4).
+
+Store in DB with expiry date.
+
+Create /download/<token> route.
+
+Phase 4 — Download Tracking
+
+Log IP + timestamp on each download.
+
+Add “Download Count” to dashboard.
+
+Phase 5 — Revocation
+
+Dashboard button sets status = revoked.
+
+/download checks status before allowing.
+
+Phase 6 — UI & Deployment
+
+Use TailwindCSS for clean design.
+
+Test with sample PDFs/images/videos.
+
+Deploy on Replit’s HTTPS domain.
+
+💰 Monetization
+
+Subscription model: $19/mo → unlimited licenses
+
+Pay-per-file: $1/file protected
+
+Freemium: 5 files/month free
+
+Example Prompt to Use in Replit AI
+
+If you use Replit’s AI coding help, here’s a starter prompt you can paste:
+
+“Create a Flask web app with user signup/login, file upload, PDF watermarking using PyPDF2, unique license link generation with expiry, SQLite database for users, licenses, and downloads, and a dashboard to view and revoke buyer licenses. Add TailwindCSS styling and make sure file downloads are logged with IP and timestamp.”
