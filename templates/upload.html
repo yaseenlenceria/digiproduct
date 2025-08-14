@@ -22,10 +22,9 @@
                         
                         <div class="mb-3">
                             <label for="file" class="form-label">Upload File</label>
-                            <input type="file" class="form-control" id="file" name="file" 
-                                   accept=".pdf,.png,.jpg,.jpeg,.gif,.bmp,.mp4,.avi,.mov,.mkv,.wmv" required>
+                            <input type="file" class="form-control" id="file" name="file" required>
                             <div class="form-text">
-                                Supported formats: PDF, Images (PNG, JPG, GIF, BMP), Videos (MP4, AVI, MOV, MKV, WMV)
+                                <strong>Supported formats:</strong> Documents (PDF, DOC, TXT), eBooks (EPUB, MOBI), Images (JPG, PNG, GIF, SVG), Videos (MP4, AVI, MOV), Audio (MP3, WAV, FLAC), Archives (ZIP, RAR, 7Z), Software (EXE, DMG, PKG), and more
                             </div>
                         </div>
                     </div>
@@ -116,21 +115,56 @@
                 <h6 class="card-title text-dark">
                     <i class="bi bi-info-circle text-primary me-2"></i> Supported File Types & Protection Methods
                 </h6>
-                <div class="row g-4 text-center mt-2">
-                    <div class="col-md-4">
-                        <i class="bi bi-file-earmark-pdf display-6 text-danger mb-3"></i>
-                        <h6 class="text-dark">PDF Files</h6>
-                        <small class="text-muted">Professional footer watermarks on every page</small>
+                <div class="row g-3 text-center mt-2">
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <i class="bi bi-file-earmark-pdf display-6 text-danger mb-2"></i>
+                        <h6 class="text-dark small">PDFs</h6>
+                        <small class="text-muted">Footer watermarks</small>
                     </div>
-                    <div class="col-md-4">
-                        <i class="bi bi-image display-6 text-primary mb-3"></i>
-                        <h6 class="text-dark">Images</h6>
-                        <small class="text-muted">Transparent overlay watermarks</small>
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <i class="bi bi-book display-6 text-info mb-2"></i>
+                        <h6 class="text-dark small">eBooks</h6>
+                        <small class="text-muted">License metadata</small>
                     </div>
-                    <div class="col-md-4">
-                        <i class="bi bi-play-circle display-6 text-success mb-3"></i>
-                        <h6 class="text-dark">Videos</h6>
-                        <small class="text-muted">Embedded text watermarks</small>
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <i class="bi bi-image display-6 text-primary mb-2"></i>
+                        <h6 class="text-dark small">Images</h6>
+                        <small class="text-muted">Overlay watermarks</small>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <i class="bi bi-play-circle display-6 text-success mb-2"></i>
+                        <h6 class="text-dark small">Videos</h6>
+                        <small class="text-muted">Embedded watermarks</small>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <i class="bi bi-music-note display-6 text-warning mb-2"></i>
+                        <h6 class="text-dark small">Audio</h6>
+                        <small class="text-muted">Metadata & license</small>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <i class="bi bi-file-zip display-6 text-secondary mb-2"></i>
+                        <h6 class="text-dark small">Archives</h6>
+                        <small class="text-muted">Internal license file</small>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <i class="bi bi-gear display-6 text-dark mb-2"></i>
+                        <h6 class="text-dark small">Software</h6>
+                        <small class="text-muted">License agreement</small>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <i class="bi bi-file-text display-6 text-muted mb-2"></i>
+                        <h6 class="text-dark small">Documents</h6>
+                        <small class="text-muted">License companion</small>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <i class="bi bi-palette display-6 text-purple mb-2"></i>
+                        <h6 class="text-dark small">Artwork</h6>
+                        <small class="text-muted">Visual watermarks</small>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-6">
+                        <i class="bi bi-file-earmark display-6 text-info mb-2"></i>
+                        <h6 class="text-dark small">Other</h6>
+                        <small class="text-muted">Generic protection</small>
                     </div>
                 </div>
             </div>

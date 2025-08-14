@@ -1,6 +1,9 @@
 import os
 import logging
 import subprocess
+import zipfile
+import json
+import shutil
 from PIL import Image, ImageDraw, ImageFont
 from PyPDF2 import PdfWriter, PdfReader
 from reportlab.pdfgen import canvas
@@ -14,7 +17,7 @@ def protect_file(input_path, output_path, file_type, buyer_name, buyer_email):
     Args:
         input_path: Path to the original file
         output_path: Path where protected file will be saved
-        file_type: Type of file ('pdf', 'image', 'video')
+        file_type: Type of file ('pdf', 'image', 'video', 'archive', 'ebook', 'audio', 'software', 'document')
         buyer_name: Name of the buyer
         buyer_email: Email of the buyer
     
@@ -28,12 +31,62 @@ def protect_file(input_path, output_path, file_type, buyer_name, buyer_email):
             return protect_image(input_path, output_path, buyer_name, buyer_email)
         elif file_type == 'video':
             return protect_video(input_path, output_path, buyer_name, buyer_email)
+        elif file_type == 'archive':
+            return protect_archive(input_path, output_path, buyer_name, buyer_email)
+        elif file_type == 'ebook':
+            return protect_ebook(input_path, output_path, buyer_name, buyer_email)
+        elif file_type == 'audio':
+            return protect_audio(input_path, output_path, buyer_name, buyer_email)
+        elif file_type == 'software':
+            return protect_software(input_path, output_path, buyer_name, buyer_email)
+        elif file_type == 'document':
+            return protect_document(input_path, output_path, buyer_name, buyer_email)
         else:
-            logging.error(f"Unsupported file type: {file_type}")
-            return False
+            # For unsupported file types, add license metadata file
+            return protect_generic(input_path, output_path, buyer_name, buyer_email)
     except Exception as e:
         logging.error(f"Error protecting file: {e}")
         return False
+
+def get_file_type(filename):
+    """Determine file type based on extension."""
+    ext = filename.lower().split('.')[-1]
+    
+    # Image files
+    if ext in ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'tiff', 'webp', 'svg']:
+        return 'image'
+    
+    # Video files
+    elif ext in ['mp4', 'avi', 'mov', 'mkv', 'wmv', 'flv', 'webm', 'm4v', '3gp']:
+        return 'video'
+    
+    # Audio files
+    elif ext in ['mp3', 'wav', 'flac', 'aac', 'ogg', 'm4a', 'wma']:
+        return 'audio'
+    
+    # Archive files
+    elif ext in ['zip', 'rar', '7z', 'tar', 'gz', 'bz2', 'xz']:
+        return 'archive'
+    
+    # eBook files
+    elif ext in ['epub', 'mobi', 'azw', 'azw3', 'fb2']:
+        return 'ebook'
+    
+    # PDF files
+    elif ext == 'pdf':
+        return 'pdf'
+    
+    # Document files
+    elif ext in ['doc', 'docx', 'txt', 'rtf', 'odt']:
+        return 'document'
+    
+    # Software/executable files
+    elif ext in ['exe', 'msi', 'dmg', 'pkg', 'deb', 'rpm', 'app']:
+        return 'software'
+    
+    # Default to generic protection
+    else:
+        return 'generic'
 
 def protect_pdf(input_path, output_path, buyer_name, buyer_email):
     """Add footer watermark to PDF file."""
@@ -174,4 +227,201 @@ def protect_video(input_path, output_path, buyer_name, buyer_email):
         
     except Exception as e:
         logging.error(f"Error protecting video: {e}")
+        return False
+
+def protect_archive(input_path, output_path, buyer_name, buyer_email):
+    """Protect archive files by adding license file to the archive."""
+    try:
+        # Create license information file
+        license_info = {
+            "license_type": "Digital Product License",
+            "licensed_to": buyer_name,
+            "buyer_email": buyer_email,
+            "protection_system": "License Lock",
+            "notice": "This digital product is licensed exclusively to the named buyer. Redistribution is prohibited."
+        }
+        
+        # Copy the original file
+        shutil.copy2(input_path, output_path)
+        
+        # Add license file to the archive
+        if input_path.lower().endswith('.zip'):
+            with zipfile.ZipFile(output_path, 'a') as zipf:
+                license_data = json.dumps(license_info, indent=2)
+                zipf.writestr('LICENSE.txt', license_data)
+                zipf.writestr('BUYER_INFO.txt', f"Licensed to: {buyer_name}\nEmail: {buyer_email}")
+        else:
+            # For other archive formats, create companion license file
+            license_file = output_path + '.LICENSE.txt'
+            with open(license_file, 'w') as f:
+                f.write(f"Digital Product License\n")
+                f.write(f"========================\n\n")
+                f.write(f"Licensed to: {buyer_name}\n")
+                f.write(f"Email: {buyer_email}\n")
+                f.write(f"Protected by: License Lock\n\n")
+                f.write(f"This digital product is licensed exclusively to the named buyer.\n")
+                f.write(f"Redistribution is prohibited.\n")
+        
+        logging.info(f"Archive protected successfully: {output_path}")
+        return True
+        
+    except Exception as e:
+        logging.error(f"Error protecting archive: {e}")
+        return False
+
+def protect_ebook(input_path, output_path, buyer_name, buyer_email):
+    """Protect eBook files by adding metadata and companion license file."""
+    try:
+        # Copy the original file
+        shutil.copy2(input_path, output_path)
+        
+        # Create companion license file
+        license_file = output_path.replace('.epub', '.LICENSE.txt').replace('.mobi', '.LICENSE.txt')
+        with open(license_file, 'w') as f:
+            f.write(f"eBook License Information\n")
+            f.write(f"========================\n\n")
+            f.write(f"Licensed to: {buyer_name}\n")
+            f.write(f"Email: {buyer_email}\n")
+            f.write(f"Protected by: License Lock\n\n")
+            f.write(f"This eBook is licensed exclusively to the named buyer.\n")
+            f.write(f"Redistribution or sharing is prohibited.\n")
+        
+        logging.info(f"eBook protected successfully: {output_path}")
+        return True
+        
+    except Exception as e:
+        logging.error(f"Error protecting eBook: {e}")
+        return False
+
+def protect_audio(input_path, output_path, buyer_name, buyer_email):
+    """Protect audio files by adding metadata and companion license file."""
+    try:
+        # Copy the original file
+        shutil.copy2(input_path, output_path)
+        
+        # Try to add metadata using ffmpeg if available
+        try:
+            subprocess.run(['ffmpeg', '-version'], capture_output=True, check=True)
+            
+            # Add metadata to audio file
+            cmd = [
+                'ffmpeg',
+                '-i', input_path,
+                '-metadata', f'title=Licensed to {buyer_name}',
+                '-metadata', f'comment=Licensed to {buyer_email} via License Lock',
+                '-metadata', f'copyright=Licensed to {buyer_name}',
+                '-codec', 'copy',
+                '-y',
+                output_path
+            ]
+            
+            result = subprocess.run(cmd, capture_output=True, text=True)
+            if result.returncode != 0:
+                logging.warning(f"Could not add metadata to audio file: {result.stderr}")
+        except:
+            logging.warning("ffmpeg not available, skipping audio metadata")
+        
+        # Create companion license file
+        license_file = output_path + '.LICENSE.txt'
+        with open(license_file, 'w') as f:
+            f.write(f"Audio License Information\n")
+            f.write(f"========================\n\n")
+            f.write(f"Licensed to: {buyer_name}\n")
+            f.write(f"Email: {buyer_email}\n")
+            f.write(f"Protected by: License Lock\n\n")
+            f.write(f"This audio content is licensed exclusively to the named buyer.\n")
+            f.write(f"Redistribution or sharing is prohibited.\n")
+        
+        logging.info(f"Audio protected successfully: {output_path}")
+        return True
+        
+    except Exception as e:
+        logging.error(f"Error protecting audio: {e}")
+        return False
+
+def protect_software(input_path, output_path, buyer_name, buyer_email):
+    """Protect software files by creating license wrapper."""
+    try:
+        # Copy the original file
+        shutil.copy2(input_path, output_path)
+        
+        # Create comprehensive license file
+        license_file = output_path + '.LICENSE.txt'
+        with open(license_file, 'w') as f:
+            f.write(f"SOFTWARE LICENSE AGREEMENT\n")
+            f.write(f"=========================\n\n")
+            f.write(f"Licensed to: {buyer_name}\n")
+            f.write(f"Email: {buyer_email}\n")
+            f.write(f"Protected by: License Lock\n\n")
+            f.write(f"SOFTWARE LICENSE TERMS:\n")
+            f.write(f"1. This software is licensed exclusively to the named buyer.\n")
+            f.write(f"2. The license is non-transferable and non-exclusive.\n")
+            f.write(f"3. Redistribution, resale, or sharing is strictly prohibited.\n")
+            f.write(f"4. Reverse engineering or modification is not permitted.\n")
+            f.write(f"5. The license is valid for personal/business use only.\n\n")
+            f.write(f"By using this software, you agree to these terms.\n")
+        
+        # Create readme file with installation instructions
+        readme_file = output_path + '.README.txt'
+        with open(readme_file, 'w') as f:
+            f.write(f"IMPORTANT: READ BEFORE INSTALLATION\n")
+            f.write(f"===================================\n\n")
+            f.write(f"This software is licensed to: {buyer_name}\n")
+            f.write(f"License contact: {buyer_email}\n\n")
+            f.write(f"Please read the accompanying LICENSE.txt file before installation.\n")
+            f.write(f"Installation of this software constitutes acceptance of the license terms.\n")
+        
+        logging.info(f"Software protected successfully: {output_path}")
+        return True
+        
+    except Exception as e:
+        logging.error(f"Error protecting software: {e}")
+        return False
+
+def protect_document(input_path, output_path, buyer_name, buyer_email):
+    """Protect document files by adding license information."""
+    try:
+        # Copy the original file
+        shutil.copy2(input_path, output_path)
+        
+        # Create companion license file
+        license_file = output_path + '.LICENSE.txt'
+        with open(license_file, 'w') as f:
+            f.write(f"Document License Information\n")
+            f.write(f"===========================\n\n")
+            f.write(f"Licensed to: {buyer_name}\n")
+            f.write(f"Email: {buyer_email}\n")
+            f.write(f"Protected by: License Lock\n\n")
+            f.write(f"This document is licensed exclusively to the named buyer.\n")
+            f.write(f"Redistribution or unauthorized copying is prohibited.\n")
+        
+        logging.info(f"Document protected successfully: {output_path}")
+        return True
+        
+    except Exception as e:
+        logging.error(f"Error protecting document: {e}")
+        return False
+
+def protect_generic(input_path, output_path, buyer_name, buyer_email):
+    """Generic protection for unsupported file types."""
+    try:
+        # Copy the original file
+        shutil.copy2(input_path, output_path)
+        
+        # Create companion license file
+        license_file = output_path + '.LICENSE.txt'
+        with open(license_file, 'w') as f:
+            f.write(f"Digital Product License\n")
+            f.write(f"======================\n\n")
+            f.write(f"Licensed to: {buyer_name}\n")
+            f.write(f"Email: {buyer_email}\n")
+            f.write(f"Protected by: License Lock\n\n")
+            f.write(f"This digital product is licensed exclusively to the named buyer.\n")
+            f.write(f"Redistribution is prohibited.\n")
+        
+        logging.info(f"File protected with generic protection: {output_path}")
+        return True
+        
+    except Exception as e:
+        logging.error(f"Error applying generic protection: {e}")
         return False

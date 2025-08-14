@@ -8,28 +8,32 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 from app import db
 from models import User, License, Download
-from file_protection import protect_file
+from file_protection import protect_file, get_file_type
 
 # Create blueprints
 main_bp = Blueprint('main', __name__)
 auth_bp = Blueprint('auth', __name__)
 license_bp = Blueprint('license', __name__)
 
-# Allowed file extensions
-ALLOWED_EXTENSIONS = {'pdf', 'png', 'jpg', 'jpeg', 'gif', 'bmp', 'mp4', 'avi', 'mov', 'mkv', 'wmv'}
+# Comprehensive list of allowed file extensions
+ALLOWED_EXTENSIONS = {
+    # Documents & eBooks
+    'pdf', 'doc', 'docx', 'txt', 'rtf', 'odt', 'epub', 'mobi', 'azw', 'azw3', 'fb2',
+    # Images & Artwork
+    'jpg', 'jpeg', 'png', 'gif', 'bmp', 'tiff', 'webp', 'svg', 'psd', 'ai', 'eps',
+    # Videos
+    'mp4', 'avi', 'mov', 'mkv', 'wmv', 'flv', 'webm', 'm4v', '3gp',
+    # Audio & Music
+    'mp3', 'wav', 'flac', 'aac', 'ogg', 'm4a', 'wma',
+    # Archives & Software
+    'zip', 'rar', '7z', 'tar', 'gz', 'bz2', 'xz',
+    'exe', 'msi', 'dmg', 'pkg', 'deb', 'rpm', 'app',
+    # Other common formats
+    'json', 'xml', 'csv', 'xls', 'xlsx', 'ppt', 'pptx'
+}
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
-
-def get_file_type(filename):
-    ext = filename.rsplit('.', 1)[1].lower()
-    if ext == 'pdf':
-        return 'pdf'
-    elif ext in {'png', 'jpg', 'jpeg', 'gif', 'bmp'}:
-        return 'image'
-    elif ext in {'mp4', 'avi', 'mov', 'mkv', 'wmv'}:
-        return 'video'
-    return 'unknown'
 
 # Main routes
 @main_bp.route('/')

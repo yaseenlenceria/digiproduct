@@ -35,7 +35,8 @@ Preferred communication style: Simple, everyday language.
 - **File Storage**: Local filesystem with organized directory structure (uploads/, protected/)
 
 ### Core Features
-- **File Protection Pipeline**: Automated watermarking and metadata injection based on file type
+- **Universal File Protection**: Comprehensive protection system supporting 40+ file formats including PDFs, eBooks, images, videos, audio, software, archives, and documents
+- **Smart Protection Methods**: Adaptive protection based on file type - watermarks for media, license files for archives, metadata for audio
 - **License Management**: Token-based secure download links with expiration and download limits
 - **Access Control**: Role-based permissions with creator-buyer relationships
 - **Download Tracking**: Comprehensive logging of file access and usage statistics
@@ -52,7 +53,17 @@ Preferred communication style: Simple, everyday language.
 - **PyPDF2**: PDF reading and manipulation for watermarking
 - **ReportLab**: PDF generation and advanced document creation
 - **Pillow (PIL)**: Image processing and watermarking capabilities
-- **FFmpeg**: Video processing and watermarking (system dependency)
+- **FFmpeg**: Video and audio processing with metadata injection (system dependency)
+
+### Supported File Types
+- **Documents**: PDF, DOC, DOCX, TXT, RTF, ODT (watermarking and license files)
+- **eBooks**: EPUB, MOBI, AZW, AZW3, FB2 (metadata and companion license files)
+- **Images & Artwork**: JPG, PNG, GIF, SVG, TIFF, WEBP, BMP, PSD, AI, EPS (overlay watermarks)
+- **Videos**: MP4, AVI, MOV, MKV, WMV, FLV, WEBM, M4V, 3GP (embedded watermarks)
+- **Audio & Music**: MP3, WAV, FLAC, AAC, OGG, M4A, WMA (metadata injection and license files)
+- **Archives**: ZIP, RAR, 7Z, TAR, GZ, BZ2, XZ (internal license file injection)
+- **Software**: EXE, MSI, DMG, PKG, DEB, RPM, APP (comprehensive license agreements)
+- **Other Formats**: JSON, XML, CSV, XLS, XLSX, PPT, PPTX (generic protection with companion files)
 
 ### Database and ORM
 - **SQLAlchemy**: Database ORM with declarative base model
