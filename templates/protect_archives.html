@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}How to Protect Archive Files Online - ZIP, RAR File Protection | License Lock{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+            <h1 class="display-5 fw-bold text-dark mb-4">
+                How to Protect Archive Files Online
+            </h1>
+            <p class="lead text-muted mb-4">
+                Professional archive protection for ZIP, RAR, and compressed file packages with license injection
+            </p>
+            <a href="{{ url_for('main.upload') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-file-zip me-2"></i>Protect Your Archives Now
+            </a>
+        </div>
+    </div>
+
+    <!-- Archive Protection Methods -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <i class="bi bi-file-zip display-4 text-secondary mb-3"></i>
+                    <h4 class="text-dark">Internal License Injection</h4>
+                    <p class="text-muted">
+                        Automatically inject license files directly into ZIP archives, creating 
+                        permanent ownership records that travel with your content.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Internal license files</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>JSON metadata</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Buyer information</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Usage terms</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <i class="bi bi-archive display-4 text-primary mb-3"></i>
+                    <h4 class="text-dark">Multi-File Protection</h4>
+                    <p class="text-muted">
+                        Protect complete packages, asset bundles, and multi-file projects 
+                        with comprehensive licensing for entire collections.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Asset bundles</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Project packages</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Resource collections</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Complete libraries</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supported Archive Formats -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="text-center text-dark mb-4">Supported Archive Formats</h3>
+                    <div class="row g-3 text-center">
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-file-zip display-6 text-secondary mb-2"></i>
+                            <h6 class="text-dark">ZIP</h6>
+                            <small class="text-muted">Most common format</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-archive display-6 text-warning mb-2"></i>
+                            <h6 class="text-dark">RAR</h6>
+                            <small class="text-muted">WinRAR format</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-file-earmark-zip display-6 text-success mb-2"></i>
+                            <h6 class="text-dark">7Z</h6>
+                            <small class="text-muted">7-Zip format</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-box display-6 text-primary mb-2"></i>
+                            <h6 class="text-dark">TAR</h6>
+                            <small class="text-muted">Unix archive</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-file-zip display-6 text-info mb-2"></i>
+                            <h6 class="text-dark">GZ/BZ2</h6>
+                            <small class="text-muted">Compressed formats</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-three-dots display-6 text-muted mb-2"></i>
+                            <h6 class="text-dark">More</h6>
+                            <small class="text-muted">XZ and others</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Use Cases -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="text-center text-dark mb-4">Perfect for Digital Distributors</h3>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-brush display-4 text-primary mb-3"></i>
+                            <h5 class="text-dark">Asset Creators</h5>
+                            <p class="text-muted">Protect digital asset bundles and resource packs</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-code-square display-4 text-success mb-3"></i>
+                            <h5 class="text-dark">Developers</h5>
+                            <p class="text-muted">License code libraries and project templates</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-palette display-4 text-warning mb-3"></i>
+                            <h5 class="text-dark">Designers</h5>
+                            <p class="text-muted">Protect design packages and template bundles</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-collection display-4 text-info mb-3"></i>
+                            <h5 class="text-dark">Content Creators</h5>
+                            <p class="text-muted">Secure digital product collections</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg bg-secondary text-white text-center">
+                <div class="card-body py-5">
+                    <h3 class="mb-3">Secure Your Digital Packages</h3>
+                    <p class="lead mb-4">Protect complete file collections with License Lock</p>
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-lg me-3">
+                        <i class="bi bi-person-plus me-2"></i>Start Free
+                    </a>
+                    <a href="{{ url_for('main.upload') }}" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-upload me-2"></i>Upload Archive
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

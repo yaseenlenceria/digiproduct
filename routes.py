@@ -63,6 +63,35 @@ def dashboard():
 def upload():
     return render_template('upload.html')
 
+# SEO-optimized protection pages
+@main_bp.route('/protect/documents')
+def protect_documents():
+    return render_template('protect_documents.html')
+
+@main_bp.route('/protect/ebooks')
+def protect_ebooks():
+    return render_template('protect_ebooks.html')
+
+@main_bp.route('/protect/images')
+def protect_images():
+    return render_template('protect_images.html')
+
+@main_bp.route('/protect/videos')
+def protect_videos():
+    return render_template('protect_videos.html')
+
+@main_bp.route('/protect/audio')
+def protect_audio():
+    return render_template('protect_audio.html')
+
+@main_bp.route('/protect/archives')
+def protect_archives():
+    return render_template('protect_archives.html')
+
+@main_bp.route('/protect/software')
+def protect_software():
+    return render_template('protect_software.html')
+
 # Authentication routes
 @auth_bp.route('/register', methods=['GET', 'POST'])
 def register():

@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}How to Protect Documents Online - PDF, Word, Text File Protection | License Lock{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+            <h1 class="display-5 fw-bold text-dark mb-4">
+                How to Protect Documents Online
+            </h1>
+            <p class="lead text-muted mb-4">
+                Professional document protection for PDFs, Word documents, and text files with watermarks and licensing
+            </p>
+            <a href="{{ url_for('main.upload') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-shield-lock me-2"></i>Protect Your Documents Now
+            </a>
+        </div>
+    </div>
+
+    <!-- Document Protection Methods -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <i class="bi bi-file-earmark-pdf display-4 text-danger mb-3"></i>
+                    <h4 class="text-dark">PDF Protection</h4>
+                    <p class="text-muted">
+                        Add professional footer watermarks to every page of your PDF documents. 
+                        Each watermark includes buyer information that cannot be easily removed.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Footer text on every page</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Buyer-specific information</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Professional appearance</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Metadata protection</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <i class="bi bi-file-text display-4 text-primary mb-3"></i>
+                    <h4 class="text-dark">Word & Text Documents</h4>
+                    <p class="text-muted">
+                        Protect Word documents, text files, and other document formats with 
+                        companion license files that establish clear ownership.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Companion license files</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Legal protection terms</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Buyer identification</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Usage restrictions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supported Formats -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="text-center text-dark mb-4">Supported Document Formats</h3>
+                    <div class="row g-3 text-center">
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-file-earmark-pdf display-6 text-danger mb-2"></i>
+                            <h6 class="text-dark">PDF</h6>
+                            <small class="text-muted">Portable Document Format</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-file-word display-6 text-primary mb-2"></i>
+                            <h6 class="text-dark">DOC/DOCX</h6>
+                            <small class="text-muted">Microsoft Word</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-file-text display-6 text-success mb-2"></i>
+                            <h6 class="text-dark">TXT</h6>
+                            <small class="text-muted">Plain Text</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-file-richtext display-6 text-warning mb-2"></i>
+                            <h6 class="text-dark">RTF</h6>
+                            <small class="text-muted">Rich Text Format</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-file-text display-6 text-info mb-2"></i>
+                            <h6 class="text-dark">ODT</h6>
+                            <small class="text-muted">OpenDocument Text</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-three-dots display-6 text-muted mb-2"></i>
+                            <h6 class="text-dark">More</h6>
+                            <small class="text-muted">Additional formats</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="text-center text-dark mb-4">How Document Protection Works</h3>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <span class="fw-bold">1</span>
+                        </div>
+                        <h5 class="text-dark">Upload Document</h5>
+                        <p class="text-muted">Upload your PDF, Word doc, or other document file to our secure platform</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <span class="fw-bold">2</span>
+                        </div>
+                        <h5 class="text-dark">Add Protection</h5>
+                        <p class="text-muted">We automatically add watermarks or license files with buyer information</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <span class="fw-bold">3</span>
+                        </div>
+                        <h5 class="text-dark">Secure Distribution</h5>
+                        <p class="text-muted">Generate secure download links with tracking and access control</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg bg-primary text-white text-center">
+                <div class="card-body py-5">
+                    <h3 class="mb-3">Ready to Protect Your Documents?</h3>
+                    <p class="lead mb-4">Join thousands of creators protecting their digital documents with License Lock</p>
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-lg me-3">
+                        <i class="bi bi-person-plus me-2"></i>Get Started Free
+                    </a>
+                    <a href="{{ url_for('main.upload') }}" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-upload me-2"></i>Upload Document
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

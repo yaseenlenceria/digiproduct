@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}How to Protect Images Online - Photo, Artwork, Digital Asset Protection | License Lock{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+            <h1 class="display-5 fw-bold text-dark mb-4">
+                How to Protect Images & Artwork Online
+            </h1>
+            <p class="lead text-muted mb-4">
+                Professional image protection with watermarks for photos, digital artwork, and graphic designs
+            </p>
+            <a href="{{ url_for('main.upload') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-image me-2"></i>Protect Your Images Now
+            </a>
+        </div>
+    </div>
+
+    <!-- Image Protection Methods -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <i class="bi bi-image display-4 text-primary mb-3"></i>
+                    <h4 class="text-dark">Photo Watermarking</h4>
+                    <p class="text-muted">
+                        Add transparent overlay watermarks to your photographs that include buyer 
+                        information while maintaining image quality and aesthetics.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Transparent overlays</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Quality preservation</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Custom positioning</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Buyer identification</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <i class="bi bi-palette display-4 text-success mb-3"></i>
+                    <h4 class="text-dark">Digital Artwork Protection</h4>
+                    <p class="text-muted">
+                        Protect your digital artwork, illustrations, and designs with professional 
+                        watermarks that deter unauthorized use and establish ownership.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Artwork preservation</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Professional appearance</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Multiple formats</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>License tracking</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supported Image Formats -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="text-center text-dark mb-4">Supported Image & Artwork Formats</h3>
+                    <div class="row g-3 text-center">
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-file-image display-6 text-primary mb-2"></i>
+                            <h6 class="text-dark">JPG/JPEG</h6>
+                            <small class="text-muted">High quality photos</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-file-image display-6 text-info mb-2"></i>
+                            <h6 class="text-dark">PNG</h6>
+                            <small class="text-muted">Transparent graphics</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-file-image display-6 text-success mb-2"></i>
+                            <h6 class="text-dark">GIF</h6>
+                            <small class="text-muted">Animated images</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-vector-pen display-6 text-warning mb-2"></i>
+                            <h6 class="text-dark">SVG</h6>
+                            <small class="text-muted">Vector graphics</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-file-image display-6 text-danger mb-2"></i>
+                            <h6 class="text-dark">TIFF</h6>
+                            <small class="text-muted">Professional photos</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-palette display-6 text-purple mb-2"></i>
+                            <h6 class="text-dark">PSD/AI</h6>
+                            <small class="text-muted">Design files</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Use Cases -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="text-center text-dark mb-4">Perfect for Creative Professionals</h3>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-camera display-4 text-primary mb-3"></i>
+                            <h5 class="text-dark">Photographers</h5>
+                            <p class="text-muted">Protect your photo portfolio and commissioned work</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-brush display-4 text-success mb-3"></i>
+                            <h5 class="text-dark">Digital Artists</h5>
+                            <p class="text-muted">Secure your digital artwork and illustrations</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-laptop display-4 text-warning mb-3"></i>
+                            <h5 class="text-dark">Graphic Designers</h5>
+                            <p class="text-muted">Protect logos, designs, and client work</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-collection display-4 text-info mb-3"></i>
+                            <h5 class="text-dark">Stock Artists</h5>
+                            <p class="text-muted">License stock photos and graphics securely</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg bg-primary text-white text-center">
+                <div class="card-body py-5">
+                    <h3 class="mb-3">Protect Your Visual Creations</h3>
+                    <p class="lead mb-4">Join thousands of artists and photographers using License Lock</p>
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-lg me-3">
+                        <i class="bi bi-person-plus me-2"></i>Get Started Free
+                    </a>
+                    <a href="{{ url_for('main.upload') }}" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-upload me-2"></i>Upload Images
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

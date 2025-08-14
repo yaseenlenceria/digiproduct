@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}How to Protect Audio Files Online - Music, Podcast, Audio Protection | License Lock{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+            <h1 class="display-5 fw-bold text-dark mb-4">
+                How to Protect Audio Files Online
+            </h1>
+            <p class="lead text-muted mb-4">
+                Professional audio protection with metadata injection for music, podcasts, and audio content
+            </p>
+            <a href="{{ url_for('main.upload') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-music-note me-2"></i>Protect Your Audio Now
+            </a>
+        </div>
+    </div>
+
+    <!-- Audio Protection Methods -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <i class="bi bi-music-note display-4 text-warning mb-3"></i>
+                    <h4 class="text-dark">Metadata Protection</h4>
+                    <p class="text-muted">
+                        Inject license information directly into audio file metadata, creating 
+                        permanent ownership records that travel with the file.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Metadata injection</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Copyright information</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Buyer identification</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>License tracking</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <i class="bi bi-file-music display-4 text-primary mb-3"></i>
+                    <h4 class="text-dark">Audio Content Licensing</h4>
+                    <p class="text-muted">
+                        Comprehensive licensing system for music tracks, sound effects, 
+                        podcasts, and other audio content with usage tracking.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Music licensing</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Podcast protection</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Sound effects</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Audio books</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supported Audio Formats -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="text-center text-dark mb-4">Supported Audio Formats</h3>
+                    <div class="row g-3 text-center">
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-file-music display-6 text-warning mb-2"></i>
+                            <h6 class="text-dark">MP3</h6>
+                            <small class="text-muted">Most popular format</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-soundwave display-6 text-primary mb-2"></i>
+                            <h6 class="text-dark">WAV</h6>
+                            <small class="text-muted">Uncompressed audio</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-music-note-beamed display-6 text-success mb-2"></i>
+                            <h6 class="text-dark">FLAC</h6>
+                            <small class="text-muted">Lossless compression</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-file-earmark-music display-6 text-info mb-2"></i>
+                            <h6 class="text-dark">AAC</h6>
+                            <small class="text-muted">Advanced Audio Codec</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-music-player display-6 text-danger mb-2"></i>
+                            <h6 class="text-dark">OGG</h6>
+                            <small class="text-muted">Open source format</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-three-dots display-6 text-muted mb-2"></i>
+                            <h6 class="text-dark">More</h6>
+                            <small class="text-muted">M4A, WMA</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Use Cases -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="text-center text-dark mb-4">Perfect for Audio Professionals</h3>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-music-note-list display-4 text-warning mb-3"></i>
+                            <h5 class="text-dark">Musicians</h5>
+                            <p class="text-muted">Protect your original music and compositions</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-mic display-4 text-success mb-3"></i>
+                            <h5 class="text-dark">Podcasters</h5>
+                            <p class="text-muted">Secure premium podcast episodes and content</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-waveform display-4 text-primary mb-3"></i>
+                            <h5 class="text-dark">Audio Producers</h5>
+                            <p class="text-muted">License beats, samples, and sound effects</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-headphones display-4 text-info mb-3"></i>
+                            <h5 class="text-dark">Content Creators</h5>
+                            <p class="text-muted">Protect audiobooks and voice content</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg bg-warning text-dark text-center">
+                <div class="card-body py-5">
+                    <h3 class="mb-3">Protect Your Audio Content</h3>
+                    <p class="lead mb-4">Join musicians and audio creators using License Lock</p>
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-dark btn-lg me-3">
+                        <i class="bi bi-person-plus me-2"></i>Start Free
+                    </a>
+                    <a href="{{ url_for('main.upload') }}" class="btn btn-outline-dark btn-lg">
+                        <i class="bi bi-upload me-2"></i>Upload Audio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

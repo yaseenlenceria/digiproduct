@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}How to Protect eBooks Online - EPUB, MOBI, Kindle Protection | License Lock{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+            <h1 class="display-5 fw-bold text-dark mb-4">
+                How to Protect eBooks Online
+            </h1>
+            <p class="lead text-muted mb-4">
+                Professional eBook protection for EPUB, MOBI, Kindle, and other digital book formats with licensing
+            </p>
+            <a href="{{ url_for('main.upload') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-book me-2"></i>Protect Your eBooks Now
+            </a>
+        </div>
+    </div>
+
+    <!-- eBook Protection Methods -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <i class="bi bi-book display-4 text-info mb-3"></i>
+                    <h4 class="text-dark">EPUB & MOBI Protection</h4>
+                    <p class="text-muted">
+                        Protect your digital books with metadata injection and companion license files 
+                        that establish clear ownership and usage rights.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Metadata protection</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>License companion files</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Buyer identification</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Usage restrictions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <i class="bi bi-tablet display-4 text-primary mb-3"></i>
+                    <h4 class="text-dark">Kindle & Digital Books</h4>
+                    <p class="text-muted">
+                        Support for Amazon Kindle formats (AZW, AZW3) and other digital book formats 
+                        with comprehensive licensing protection.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Kindle format support</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Multi-platform compatibility</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Secure distribution</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Download tracking</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supported eBook Formats -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="text-center text-dark mb-4">Supported eBook Formats</h3>
+                    <div class="row g-3 text-center">
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-book display-6 text-info mb-2"></i>
+                            <h6 class="text-dark">EPUB</h6>
+                            <small class="text-muted">Electronic Publication</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-tablet display-6 text-warning mb-2"></i>
+                            <h6 class="text-dark">MOBI</h6>
+                            <small class="text-muted">Mobipocket Format</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-kindle display-6 text-success mb-2"></i>
+                            <h6 class="text-dark">AZW/AZW3</h6>
+                            <small class="text-muted">Amazon Kindle</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-book-half display-6 text-primary mb-2"></i>
+                            <h6 class="text-dark">FB2</h6>
+                            <small class="text-muted">FictionBook</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-file-pdf display-6 text-danger mb-2"></i>
+                            <h6 class="text-dark">PDF Books</h6>
+                            <small class="text-muted">Digital Publications</small>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-6">
+                            <i class="bi bi-three-dots display-6 text-muted mb-2"></i>
+                            <h6 class="text-dark">More</h6>
+                            <small class="text-muted">Additional formats</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Benefits for Publishers -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="text-center text-dark mb-4">Perfect for Digital Publishers</h3>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-shield-check display-4 text-success mb-3"></i>
+                            <h5 class="text-dark">Piracy Protection</h5>
+                            <p class="text-muted">Protect your digital books from unauthorized sharing and distribution</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-person-check display-4 text-primary mb-3"></i>
+                            <h5 class="text-dark">Buyer Tracking</h5>
+                            <p class="text-muted">Track who downloads your books and monitor distribution patterns</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-graph-up display-4 text-warning mb-3"></i>
+                            <h5 class="text-dark">Analytics</h5>
+                            <p class="text-muted">Detailed insights into book downloads and reader engagement</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg bg-info text-white text-center">
+                <div class="card-body py-5">
+                    <h3 class="mb-3">Protect Your Digital Books Today</h3>
+                    <p class="lead mb-4">Join authors and publishers protecting their eBooks with License Lock</p>
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-lg me-3">
+                        <i class="bi bi-person-plus me-2"></i>Start Free Trial
+                    </a>
+                    <a href="{{ url_for('main.upload') }}" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-upload me-2"></i>Upload eBook
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
