@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}License Created - License Lock{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <!-- Success Alert -->
+        <div class="alert alert-success">
+            <h4 class="alert-heading">
+                <i class="bi bi-check-circle"></i> License Created Successfully!
+            </h4>
+            <p class="mb-0">
+                Your file has been protected and a secure download link has been generated.
+            </p>
+        </div>
+
+        <!-- License Details Card -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-file-lock"></i> License Details
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <strong>File:</strong>
+                        <div class="d-flex align-items-center mt-1">
+                            {% if license.file_type == 'pdf' %}
+                                <i class="bi bi-file-earmark-pdf text-danger me-2"></i>
+                            {% elif license.file_type == 'image' %}
+                                <i class="bi bi-image text-primary me-2"></i>
+                            {% elif license.file_type == 'video' %}
+                                <i class="bi bi-play-circle text-success me-2"></i>
+                            {% endif %}
+                            {{ license.original_filename }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Buyer:</strong>
+                        <div class="mt-1">
+                            <div>{{ license.buyer_name }}</div>
+                            <small class="text-muted">{{ license.buyer_email }}</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Status:</strong>
+                        <div class="mt-1">
+                            <span class="badge bg-success">{{ license.status.title() }}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Download Limit:</strong>
+                        <div class="mt-1">
+                            {{ license.download_count }} / {{ license.download_limit }}
+                        </div>
+                    </div>
+                    {% if license.expiry_date %}
+                    <div class="col-md-6">
+                        <strong>Expires:</strong>
+                        <div class="mt-1">
+                            {{ license.expiry_date.strftime('%Y-%m-%d %H:%M') }}
+                        </div>
+                    </div>
+                    {% endif %}
+                    <div class="col-md-6">
+                        <strong>Created:</strong>
+                        <div class="mt-1">
+                            {{ license.created_at.strftime('%Y-%m-%d %H:%M') }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Download Link Card -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-link"></i> Secure Download Link
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-3">
+                    Share this secure link with your buyer. It will track downloads and enforce the license limits.
+                </p>
+                
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" id="downloadLink" value="{{ download_url }}" readonly>
+                    <button class="btn btn-outline-secondary" type="button" onclick="copyLink()">
+                        <i class="bi bi-clipboard"></i> Copy
+                    </button>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <h6 class="alert-heading">
+                        <i class="bi bi-exclamation-triangle"></i> Important Notes
+                    </h6>
+                    <ul class="mb-0">
+                        <li>This link is unique and tied to the specific buyer information</li>
+                        <li>Each download will be logged with IP address and timestamp</li>
+                        <li>You can revoke this license at any time from your dashboard</li>
+                        {% if license.expiry_date %}
+                        <li>Link will expire on {{ license.expiry_date.strftime('%Y-%m-%d at %H:%M') }}</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="d-flex justify-content-between">
+            <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Dashboard
+            </a>
+            <div>
+                <a href="{{ url_for('main.upload') }}" class="btn btn-outline-primary me-2">
+                    <i class="bi bi-plus-circle"></i> Create Another
+                </a>
+                <a href="{{ url_for('license.revoke_license', license_id=license.id) }}" 
+                   class="btn btn-outline-danger"
+                   onclick="return confirm('Are you sure you want to revoke this license?')">
+                    <i class="bi bi-x-circle"></i> Revoke License
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyLink() {
+    const linkInput = document.getElementById('downloadLink');
+    linkInput.select();
+    linkInput.setSelectionRange(0, 99999); // For mobile devices
+    
+    navigator.clipboard.writeText(linkInput.value).then(function() {
+        // Show success feedback
+        const button = event.target;
+        const originalText = button.innerHTML;
+        button.innerHTML = '<i class="bi bi-check"></i> Copied!';
+        button.classList.remove('btn-outline-secondary');
+        button.classList.add('btn-success');
+        
+        setTimeout(function() {
+            button.innerHTML = originalText;
+            button.classList.remove('btn-success');
+            button.classList.add('btn-outline-secondary');
+        }, 2000);
+    });
+}
+</script>
+{% endblock %}

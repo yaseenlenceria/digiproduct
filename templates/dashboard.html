@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - License Lock{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="display-6">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </h1>
+        <p class="text-muted">Welcome back, {{ current_user.name }}!</p>
+    </div>
+    <a href="{{ url_for('main.upload') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Create New License
+    </a>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="card-subtitle mb-1 opacity-75">Total Licenses</h6>
+                        <h2 class="card-title mb-0">{{ stats.total_licenses }}</h2>
+                    </div>
+                    <i class="bi bi-file-lock display-5 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="card-subtitle mb-1 opacity-75">Active Licenses</h6>
+                        <h2 class="card-title mb-0">{{ stats.active_licenses }}</h2>
+                    </div>
+                    <i class="bi bi-check-circle display-5 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="card-subtitle mb-1 opacity-75">Total Downloads</h6>
+                        <h2 class="card-title mb-0">{{ stats.total_downloads }}</h2>
+                    </div>
+                    <i class="bi bi-download display-5 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Licenses Table -->
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">
+            <i class="bi bi-list-ul"></i> Your Licenses
+        </h5>
+        <span class="badge bg-secondary">{{ licenses|length }} total</span>
+    </div>
+    
+    <div class="card-body">
+        {% if licenses %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>File</th>
+                            <th>Buyer</th>
+                            <th>Status</th>
+                            <th>Downloads</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for license in licenses %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    {% if license.file_type == 'pdf' %}
+                                        <i class="bi bi-file-earmark-pdf text-danger me-2"></i>
+                                    {% elif license.file_type == 'image' %}
+                                        <i class="bi bi-image text-primary me-2"></i>
+                                    {% elif license.file_type == 'video' %}
+                                        <i class="bi bi-play-circle text-success me-2"></i>
+                                    {% endif %}
+                                    <div>
+                                        <div class="fw-bold">{{ license.original_filename }}</div>
+                                        <small class="text-muted">{{ license.file_type.title() }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div>
+                                    <div class="fw-bold">{{ license.buyer_name }}</div>
+                                    <small class="text-muted">{{ license.buyer_email }}</small>
+                                </div>
+                            </td>
+                            <td>
+                                {% if license.status == 'active' %}
+                                    <span class="badge bg-success">Active</span>
+                                {% elif license.status == 'revoked' %}
+                                    <span class="badge bg-danger">Revoked</span>
+                                {% elif license.status == 'expired' %}
+                                    <span class="badge bg-warning">Expired</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <span class="me-2">{{ license.download_count }}</span>
+                                    {% if license.download_limit %}
+                                        <small class="text-muted">/ {{ license.download_limit }}</small>
+                                    {% endif %}
+                                </div>
+                            </td>
+                            <td>
+                                <small>{{ license.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                            </td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{{ url_for('license.view_license', license_id=license.id) }}" 
+                                       class="btn btn-outline-primary" title="View License">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    {% if license.status == 'active' %}
+                                    <a href="{{ url_for('license.revoke_license', license_id=license.id) }}" 
+                                       class="btn btn-outline-danger" title="Revoke License"
+                                       onclick="return confirm('Are you sure you want to revoke this license?')">
+                                        <i class="bi bi-x-circle"></i>
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-inbox display-1 text-muted mb-3"></i>
+                <h4>No licenses yet</h4>
+                <p class="text-muted mb-4">
+                    Create your first license to start protecting your digital products
+                </p>
+                <a href="{{ url_for('main.upload') }}" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Create License
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

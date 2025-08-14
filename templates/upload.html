@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Create License - License Lock{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="bi bi-cloud-upload"></i> Create New License
+                </h4>
+            </div>
+            
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('license.create_license') }}" enctype="multipart/form-data">
+                    <!-- File Upload Section -->
+                    <div class="mb-4">
+                        <h5 class="card-subtitle mb-3">
+                            <i class="bi bi-file-earmark"></i> Select File to Protect
+                        </h5>
+                        
+                        <div class="mb-3">
+                            <label for="file" class="form-label">Upload File</label>
+                            <input type="file" class="form-control" id="file" name="file" 
+                                   accept=".pdf,.png,.jpg,.jpeg,.gif,.bmp,.mp4,.avi,.mov,.mkv,.wmv" required>
+                            <div class="form-text">
+                                Supported formats: PDF, Images (PNG, JPG, GIF, BMP), Videos (MP4, AVI, MOV, MKV, WMV)
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Buyer Information Section -->
+                    <div class="mb-4">
+                        <h5 class="card-subtitle mb-3">
+                            <i class="bi bi-person"></i> Buyer Information
+                        </h5>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="buyer_name" class="form-label">Buyer Name</label>
+                                    <input type="text" class="form-control" id="buyer_name" name="buyer_name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="buyer_email" class="form-label">Buyer Email</label>
+                                    <input type="email" class="form-control" id="buyer_email" name="buyer_email" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- License Settings Section -->
+                    <div class="mb-4">
+                        <h5 class="card-subtitle mb-3">
+                            <i class="bi bi-gear"></i> License Settings
+                        </h5>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="expiry_days" class="form-label">Expiry (Days)</label>
+                                    <input type="number" class="form-control" id="expiry_days" name="expiry_days" 
+                                           min="1" max="365" placeholder="Leave empty for no expiry">
+                                    <div class="form-text">Number of days until license expires</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="download_limit" class="form-label">Download Limit</label>
+                                    <input type="number" class="form-control" id="download_limit" name="download_limit" 
+                                           min="1" max="100" value="10">
+                                    <div class="form-text">Maximum number of downloads allowed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Protection Preview -->
+                    <div class="alert alert-info">
+                        <h6 class="alert-heading">
+                            <i class="bi bi-shield-check"></i> Protection Applied
+                        </h6>
+                        <p class="mb-0">
+                            Your file will be watermarked with the buyer's information: 
+                            <strong>"Licensed to: [Buyer Name] ([Buyer Email])"</strong>
+                        </p>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to Dashboard
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-shield-lock"></i> Create Protected License
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- File Type Icons Guide -->
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-8">
+        <div class="card bg-secondary">
+            <div class="card-body">
+                <h6 class="card-title">
+                    <i class="bi bi-info-circle"></i> Supported File Types & Protection
+                </h6>
+                <div class="row g-3 text-center">
+                    <div class="col-md-4">
+                        <i class="bi bi-file-earmark-pdf display-6 text-danger mb-2"></i>
+                        <h6>PDF Files</h6>
+                        <small class="text-muted">Footer text on every page</small>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="bi bi-image display-6 text-primary mb-2"></i>
+                        <h6>Images</h6>
+                        <small class="text-muted">Overlay watermark</small>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="bi bi-play-circle display-6 text-success mb-2"></i>
+                        <h6>Videos</h6>
+                        <small class="text-muted">Burned-in text watermark</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
