@@ -38,8 +38,8 @@
 
 # Force HTTPS for SEO
 [[redirects]]
-  from = "http://your-domain.com/*"
-  to = "https://your-domain.com/:splat"
+  from = "http://digiproductprotector.com/*"
+  to = "https://digiproductprotector.com/:splat"
   status = 301
   force = true
 

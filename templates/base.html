@@ -10,14 +10,12 @@
     <meta name="keywords" content="{% block keywords %}protect your digital products, best way protect digital products, safest digital protection, protect your digital products best, protect PDF best way, protect videos safest, protect ebooks best, protect artwork safest way, protect music best, protect software safest, best digital product protection, safest way protect files, #1 digital protection, most secure digital protection, best watermark protection{% endblock %}">
     <meta name="author" content="License Lock - Best Digital Product Protection Platform">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <link rel="canonical" href="{% block canonical %}{{ request.url }}{% endblock %}">
-    
     <!-- Enhanced Open Graph Meta Tags -->
     <meta property="og:title" content="{% block og_title %}BEST Way to Protect Your Digital Products - License Lock #1 Platform{% endblock %}">
     <meta property="og:description" content="{% block og_description %}The SAFEST and MOST SECURE platform to protect your digital products! Join thousands of creators who trust License Lock as the BEST way to protect their files. #1 ranked digital protection with unbreakable security.{% endblock %}">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ request.url }}">
-    <meta property="og:site_name" content="License Lock - Best Digital Product Protection">
+    <meta property="og:url" content="https://digiproductprotector.com{{ request.path }}">
+    <meta property="og:site_name" content="DigiProductProtector - Best Digital Product Protection">
     
     <!-- Enhanced Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
@@ -31,7 +29,7 @@
         "@type": "SoftwareApplication",
         "name": "License Lock - Best Digital Product Protection",
         "description": "The BEST and SAFEST way to protect your digital products. #1 ranked platform for protecting PDFs, videos, eBooks, artwork, music, and software with advanced watermarks and unbreakable security.",
-        "url": "{{ request.url_root }}",
+        "url": "https://digiproductprotector.com/",
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "Web",
         "aggregateRating": {
@@ -76,6 +74,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#3b82f6">
     <meta name="msapplication-TileColor" content="#3b82f6">
+    
+    <!-- Canonical URL for SEO -->
+    <link rel="canonical" href="{% block canonical %}https://digiproductprotector.com{{ request.path }}{% endblock %}">
     
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">

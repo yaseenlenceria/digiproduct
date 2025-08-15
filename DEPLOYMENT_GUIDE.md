@@ -43,10 +43,10 @@ git push -u origin main
 Before deploying, update these files with your actual domain:
 
 #### Update `sitemap.xml`
-Replace `https://your-domain.com/` with your actual domain throughout the file.
+✅ **Domain Updated**: All references now use `digiproductprotector.com`
 
-#### Update `netlify.toml`
-Replace `your-domain.com` with your actual domain in the redirects section.
+#### Domain Configuration Complete
+All files have been updated with your domain `digiproductprotector.com`
 
 #### Update `templates/base.html`
 Replace any localhost references with your production domain.
@@ -79,7 +79,7 @@ Replace any localhost references with your production domain.
 
 #### A. Google Search Console
 1. Add your site to Google Search Console
-2. Submit sitemap: `https://yourdomain.com/sitemap.xml`
+2. Submit sitemap: `https://digiproductprotector.com/sitemap.xml`
 3. Request indexing for key pages
 
 #### B. Key Pages to Submit for Indexing

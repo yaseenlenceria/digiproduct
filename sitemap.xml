@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Homepage - Highest Priority -->
   <url>
-    <loc>https://your-domain.com/</loc>
+    <loc>https://digiproductprotector.com/</loc>
     <lastmod>2025-08-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -10,49 +10,49 @@
   
   <!-- Key SEO Pages -->
   <url>
-    <loc>https://your-domain.com/protect-documents</loc>
+    <loc>https://digiproductprotector.com/protect-documents</loc>
     <lastmod>2025-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   
   <url>
-    <loc>https://your-domain.com/protect-ebooks</loc>
+    <loc>https://digiproductprotector.com/protect-ebooks</loc>
     <lastmod>2025-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   
   <url>
-    <loc>https://your-domain.com/protect-images</loc>
+    <loc>https://digiproductprotector.com/protect-images</loc>
     <lastmod>2025-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   
   <url>
-    <loc>https://your-domain.com/protect-videos</loc>
+    <loc>https://digiproductprotector.com/protect-videos</loc>
     <lastmod>2025-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   
   <url>
-    <loc>https://your-domain.com/protect-audio</loc>
+    <loc>https://digiproductprotector.com/protect-audio</loc>
     <lastmod>2025-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   
   <url>
-    <loc>https://your-domain.com/protect-archives</loc>
+    <loc>https://digiproductprotector.com/protect-archives</loc>
     <lastmod>2025-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   
   <url>
-    <loc>https://your-domain.com/protect-software</loc>
+    <loc>https://digiproductprotector.com/protect-software</loc>
     <lastmod>2025-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -60,14 +60,14 @@
   
   <!-- Authentication Pages -->
   <url>
-    <loc>https://your-domain.com/auth/register</loc>
+    <loc>https://digiproductprotector.com/auth/register</loc>
     <lastmod>2025-08-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   
   <url>
-    <loc>https://your-domain.com/auth/login</loc>
+    <loc>https://digiproductprotector.com/auth/login</loc>
     <lastmod>2025-08-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>

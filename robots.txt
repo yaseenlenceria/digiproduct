@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # SEO optimized sitemap
-Sitemap: https://your-domain.com/sitemap.xml
+Sitemap: https://digiproductprotector.com/sitemap.xml
 
 # Crawl-delay for better server performance
 Crawl-delay: 1
