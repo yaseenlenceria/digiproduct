@@ -145,6 +145,26 @@ def protect_archives():
 def protect_software():
     return render_template('protect_software.html')
 
+@main_bp.route('/privacy-policy')
+def privacy_policy():
+    return render_template('privacy_policy.html')
+
+@main_bp.route('/terms-of-service')
+def terms_of_service():
+    return render_template('terms_of_service.html')
+
+@main_bp.route('/cookie-policy')
+def cookie_policy():
+    return render_template('cookie_policy.html')
+
+@main_bp.route('/security')
+def security():
+    return render_template('security.html')
+
+@main_bp.route('/about')
+def about():
+    return render_template('about.html')
+
 # Authentication routes
 @auth_bp.route('/register', methods=['GET', 'POST'])
 def register():
