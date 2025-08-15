@@ -44,16 +44,69 @@ def index():
 @login_required
 def dashboard():
     licenses = License.query.filter_by(creator_id=current_user.id).order_by(License.created_at.desc()).all()
+    downloads = Download.query.join(License).filter(License.creator_id == current_user.id).order_by(Download.timestamp.desc()).all()
     
-    # Calculate statistics
+    # Calculate comprehensive statistics
     total_licenses = len(licenses)
     active_licenses = len([l for l in licenses if l.status == 'active'])
+    expired_licenses = len([l for l in licenses if l.status == 'expired'])
     total_downloads = sum(l.download_count for l in licenses)
+    
+    # File type analytics
+    file_types = {}
+    for license in licenses:
+        ext = license.original_filename.split('.')[-1].lower() if '.' in license.original_filename else 'unknown'
+        file_types[ext] = file_types.get(ext, 0) + 1
+    
+    # Top performing files
+    top_files = sorted(licenses, key=lambda x: x.download_count, reverse=True)[:5]
+    
+    # Recent activity
+    recent_downloads = downloads[:10]
+    
+    # Monthly downloads
+    current_month = datetime.now().month
+    monthly_downloads = len([d for d in downloads if d.timestamp.month == current_month])
+    
+    # Download trends (last 7 days)
+    today = datetime.now()
+    download_trends = []
+    for i in range(7):
+        date = today - timedelta(days=i)
+        day_downloads = len([d for d in downloads if d.timestamp.date() == date.date()])
+        download_trends.append({
+            'date': date.strftime('%m/%d'),
+            'downloads': day_downloads
+        })
+    download_trends.reverse()
+    
+    # Geographic insights (if you track IP locations)
+    countries = {}
+    for download in downloads:
+        # This would require IP geolocation - placeholder for now
+        country = getattr(download, 'country', 'Unknown')
+        countries[country] = countries.get(country, 0) + 1
+    
+    # Protection methods used
+    protection_methods = {}
+    for license in licenses:
+        method = getattr(license, 'protection_method', 'Watermark')
+        protection_methods[method] = protection_methods.get(method, 0) + 1
     
     stats = {
         'total_licenses': total_licenses,
         'active_licenses': active_licenses,
-        'total_downloads': total_downloads
+        'expired_licenses': expired_licenses,
+        'total_downloads': total_downloads,
+        'monthly_downloads': monthly_downloads,
+        'avg_downloads_per_file': round(total_downloads / max(total_licenses, 1), 1),
+        'conversion_rate': round((total_downloads / max(total_licenses, 1)) * 100, 1),
+        'file_types': file_types,
+        'top_files': top_files,
+        'recent_downloads': recent_downloads,
+        'download_trends': download_trends,
+        'countries': countries,
+        'protection_methods': protection_methods
     }
     
     return render_template('dashboard.html', licenses=licenses, stats=stats)

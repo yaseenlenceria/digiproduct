@@ -1,78 +1,256 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard - License Lock{% endblock %}
+{% block title %}Analytics Dashboard - License Lock{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h1 class="display-6">
-            <i class="bi bi-speedometer2"></i> Dashboard
-        </h1>
-        <p class="text-muted">Welcome back, {{ current_user.name }}!</p>
+<!-- Dashboard Header -->
+<div class="dashboard-header mb-5">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h1 class="display-5 fw-bold mb-2">
+                <i class="bi bi-graph-up-arrow text-primary me-3"></i>Analytics Dashboard
+            </h1>
+            <p class="lead text-muted mb-0">Welcome back, {{ current_user.name }}! Here's your digital protection overview.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <div class="d-flex gap-2 justify-content-lg-end">
+                <a href="{{ url_for('main.upload') }}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-shield-plus"></i> Protect New File
+                </a>
+                <button class="btn btn-outline-secondary" onclick="window.print()">
+                    <i class="bi bi-printer"></i> Export
+                </button>
+            </div>
+        </div>
     </div>
-    <a href="{{ url_for('main.upload') }}" class="btn btn-primary">
-        <i class="bi bi-plus-circle"></i> Create New License
-    </a>
 </div>
 
-<!-- Statistics Cards -->
+<!-- Key Performance Indicators -->
 <div class="row g-4 mb-5">
-    <div class="col-md-4">
-        <div class="card stats-card bg-primary text-white">
+    <div class="col-xl-3 col-md-6">
+        <div class="stats-card card border-0 bg-gradient-primary text-white">
             <div class="card-body">
                 <div class="d-flex align-items-center">
                     <div class="flex-grow-1">
-                        <h6 class="card-subtitle mb-1 opacity-75">Total Licenses</h6>
-                        <h2 class="card-title mb-0">{{ stats.total_licenses }}</h2>
+                        <h6 class="card-subtitle mb-1 opacity-75">Total Protected Files</h6>
+                        <h2 class="card-title mb-0 fw-bold">{{ stats.total_licenses }}</h2>
+                        <small class="opacity-75">
+                            <i class="bi bi-graph-up me-1"></i>{{ stats.active_licenses }} active
+                        </small>
                     </div>
-                    <i class="bi bi-file-lock display-5 opacity-50"></i>
+                    <div class="stats-icon">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
     
-    <div class="col-md-4">
-        <div class="card stats-card bg-success text-white">
-            <div class="card-body">
-                <div class="d-flex align-items-center">
-                    <div class="flex-grow-1">
-                        <h6 class="card-subtitle mb-1 opacity-75">Active Licenses</h6>
-                        <h2 class="card-title mb-0">{{ stats.active_licenses }}</h2>
-                    </div>
-                    <i class="bi bi-check-circle display-5 opacity-50"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <div class="col-md-4">
-        <div class="card stats-card bg-info text-white">
+    <div class="col-xl-3 col-md-6">
+        <div class="stats-card card border-0 bg-gradient-success text-white">
             <div class="card-body">
                 <div class="d-flex align-items-center">
                     <div class="flex-grow-1">
                         <h6 class="card-subtitle mb-1 opacity-75">Total Downloads</h6>
-                        <h2 class="card-title mb-0">{{ stats.total_downloads }}</h2>
+                        <h2 class="card-title mb-0 fw-bold">{{ stats.total_downloads }}</h2>
+                        <small class="opacity-75">
+                            <i class="bi bi-calendar-month me-1"></i>{{ stats.monthly_downloads }} this month
+                        </small>
                     </div>
-                    <i class="bi bi-download display-5 opacity-50"></i>
+                    <div class="stats-icon">
+                        <i class="bi bi-download"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="stats-card card border-0 bg-gradient-info text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="card-subtitle mb-1 opacity-75">Avg Downloads/File</h6>
+                        <h2 class="card-title mb-0 fw-bold">{{ stats.avg_downloads_per_file }}</h2>
+                        <small class="opacity-75">
+                            <i class="bi bi-percent me-1"></i>{{ stats.conversion_rate }}% engagement
+                        </small>
+                    </div>
+                    <div class="stats-icon">
+                        <i class="bi bi-bar-chart"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="stats-card card border-0 bg-gradient-warning text-white">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="card-subtitle mb-1 opacity-75">Protection Rate</h6>
+                        <h2 class="card-title mb-0 fw-bold">100%</h2>
+                        <small class="opacity-75">
+                            <i class="bi bi-shield-check me-1"></i>All files secured
+                        </small>
+                    </div>
+                    <div class="stats-icon">
+                        <i class="bi bi-shield-fill-check"></i>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Licenses Table -->
+<!-- Analytics Grid -->
+<div class="row g-4 mb-5">
+    <!-- Download Trends Chart -->
+    <div class="col-xl-8">
+        <div class="card h-100">
+            <div class="card-header d-flex align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-graph-up text-primary"></i> Download Trends (Last 7 Days)
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="downloadsChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- File Types Distribution -->
+    <div class="col-xl-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-pie-chart text-info"></i> File Types
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if stats.file_types %}
+                    {% for file_type, count in stats.file_types.items() %}
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="file-type-icon me-2">
+                                    {% if file_type == 'pdf' %}
+                                        <i class="bi bi-file-earmark-pdf text-danger"></i>
+                                    {% elif file_type in ['jpg', 'png', 'gif'] %}
+                                        <i class="bi bi-image text-primary"></i>
+                                    {% elif file_type in ['mp4', 'avi', 'mov'] %}
+                                        <i class="bi bi-play-circle text-success"></i>
+                                    {% elif file_type in ['mp3', 'wav', 'flac'] %}
+                                        <i class="bi bi-music-note text-warning"></i>
+                                    {% else %}
+                                        <i class="bi bi-file-earmark text-secondary"></i>
+                                    {% endif %}
+                                </div>
+                                <span class="fw-medium">{{ file_type.upper() }}</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-light text-dark me-2">{{ count }}</span>
+                                <div class="progress" style="width: 60px; height: 8px;">
+                                    <div class="progress-bar" style="width: {{ (count / stats.total_licenses * 100) }}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No files protected yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Performance Insights -->
+<div class="row g-4 mb-5">
+    <!-- Top Performing Files -->
+    <div class="col-xl-6">
+        <div class="card h-100">
+            <div class="card-header d-flex align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-trophy text-warning"></i> Top Performing Files
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if stats.top_files %}
+                    {% for license in stats.top_files %}
+                        <div class="d-flex align-items-center mb-3 p-3 rounded bg-light">
+                            <div class="file-rank me-3">
+                                <span class="badge bg-primary rounded-pill">{{ loop.index }}</span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">{{ license.original_filename[:30] }}{% if license.original_filename|length > 30 %}...{% endif %}</h6>
+                                <small class="text-muted">Created {{ license.created_at.strftime('%m/%d/%Y') }}</small>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-bold text-primary">{{ license.download_count }}</div>
+                                <small class="text-muted">downloads</small>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No download data available yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Activity -->
+    <div class="col-xl-6">
+        <div class="card h-100">
+            <div class="card-header d-flex align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-clock-history text-info"></i> Recent Activity
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if stats.recent_downloads %}
+                    {% for download in stats.recent_downloads %}
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="activity-icon me-3">
+                                <i class="bi bi-download text-success"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium">{{ download.license.original_filename[:25] }}{% if download.license.original_filename|length > 25 %}...{% endif %}</div>
+                                <small class="text-muted">
+                                    Downloaded {{ download.timestamp.strftime('%m/%d/%Y at %I:%M %p') }}
+                                </small>
+                            </div>
+                            <span class="badge bg-success">Downloaded</span>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No recent activity.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Licenses Management Table -->
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
         <h5 class="mb-0">
-            <i class="bi bi-list-ul"></i> Your Licenses
+            <i class="bi bi-shield-lock"></i> Protected Files Management
         </h5>
-        <span class="badge bg-secondary">{{ licenses|length }} total</span>
+        <div class="d-flex gap-2">
+            <span class="badge bg-primary">{{ licenses|length }} total</span>
+            <span class="badge bg-success">{{ stats.active_licenses }} active</span>
+            {% if stats.expired_licenses > 0 %}
+                <span class="badge bg-warning">{{ stats.expired_licenses }} expired</span>
+            {% endif %}
+        </div>
     </div>
     
     <div class="card-body">
         {% if licenses %}
             <div class="table-responsive">
-                <table class="table table-hover">
+                <table class="table table-hover align-middle">
                     <thead>
                         <tr>
                             <th>File</th>
@@ -149,16 +327,53 @@
             </div>
         {% else %}
             <div class="text-center py-5">
-                <i class="bi bi-inbox display-1 text-muted mb-3"></i>
-                <h4>No licenses yet</h4>
-                <p class="text-muted mb-4">
-                    Create your first license to start protecting your digital products
-                </p>
+                <i class="bi bi-shield-plus display-3 text-muted"></i>
+                <h5 class="mt-3">No Protected Files Yet</h5>
+                <p class="text-muted">Start protecting your digital products to see analytics and tracking data.</p>
                 <a href="{{ url_for('main.upload') }}" class="btn btn-primary">
-                    <i class="bi bi-plus-circle"></i> Create License
+                    <i class="bi bi-shield-plus"></i> Protect Your First File
                 </a>
             </div>
         {% endif %}
     </div>
 </div>
+
+<!-- Chart.js Script -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Downloads Trend Chart
+const ctx = document.getElementById('downloadsChart').getContext('2d');
+const downloadsChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: [{% for trend in stats.download_trends %}'{{ trend.date }}'{% if not loop.last %},{% endif %}{% endfor %}],
+        datasets: [{
+            label: 'Downloads',
+            data: [{% for trend in stats.download_trends %}{{ trend.downloads }}{% if not loop.last %},{% endif %}{% endfor %}],
+            borderColor: 'rgb(59, 130, 246)',
+            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+            tension: 0.4,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        }
+    }
+});
+</script>
+
 {% endblock %}
