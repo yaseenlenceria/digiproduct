@@ -38,7 +38,15 @@ def allowed_file(filename):
 # Main routes
 @main_bp.route('/')
 def index():
+    return render_template('digiprotect-landing.html')
+
+@main_bp.route('/classic')
+def classic():
     return render_template('index.html')
+
+@main_bp.route('/components')
+def components():
+    return render_template('component-showcase.html')
 
 @main_bp.route('/dashboard')
 @login_required

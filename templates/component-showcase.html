@@ -1,0 +1,306 @@
+{% extends "base.html" %}
+
+{% block head %}
+<title>Digiproductprotector Component Showcase</title>
+<meta name="description" content="Design system components for Digiproductprotector">
+{% endblock %}
+
+{% block content %}
+{% include 'seo-grove-icons.svg' %}
+
+<div class="theme-digiprotect">
+  <!-- Header Component Example -->
+  <section class="digiprotect-header">
+    <div class="digiprotect-navbar">
+      <a href="#" class="nav-brand">
+        <svg width="32" height="32">
+          <use href="#digiprotect-logo"></use>
+        </svg>
+        Digiproductprotector
+      </a>
+      <div class="nav-menu">
+        <a href="#" class="nav-item">Features</a>
+        <a href="#" class="nav-item">Pricing</a>
+        <a href="#" class="nav-item">About</a>
+        <a href="#" class="btn-digiprotect-accent">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero Component Example -->
+  <section class="hero-digiprotect">
+    <div class="container-digiprotect">
+      <h1>Component Showcase</h1>
+      <p class="subtitle">
+        Explore the reusable components of the Digiproductprotector design system
+      </p>
+      <div class="d-flex justify-content-center" style="gap: 1rem; margin-top: 2rem;">
+        <a href="#buttons" class="btn-digiprotect-primary">View Components</a>
+        <a href="#cards" class="btn-digiprotect-secondary">Documentation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Button Components -->
+  <section id="buttons" class="section-digiprotect">
+    <div class="container-digiprotect">
+      <h2 class="text-center mb-4">Button Components</h2>
+      <div class="grid grid-3" style="gap: 2rem;">
+        <div class="card-digiprotect text-center">
+          <h4>Primary Buttons</h4>
+          <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+            <a href="#" class="btn-digiprotect-primary">
+              <svg class="icon-digiprotect-sm">
+                <use href="#security-icon"></use>
+              </svg>
+              Primary Action
+            </a>
+            <button class="btn-digiprotect-primary" disabled>Disabled State</button>
+          </div>
+        </div>
+        
+        <div class="card-digiprotect text-center">
+          <h4>Secondary Buttons</h4>
+          <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+            <a href="#" class="btn-digiprotect-secondary">
+              <svg class="icon-digiprotect-sm">
+                <use href="#support-icon"></use>
+              </svg>
+              Secondary Action
+            </a>
+            <button class="btn-digiprotect-secondary" disabled>Disabled State</button>
+          </div>
+        </div>
+        
+        <div class="card-digiprotect text-center">
+          <h4>Accent Buttons</h4>
+          <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+            <a href="#" class="btn-digiprotect-accent">
+              <svg class="icon-digiprotect-sm">
+                <use href="#trending-up-icon"></use>
+              </svg>
+              Accent Action
+            </a>
+            <button class="btn-digiprotect-accent" disabled>Disabled State</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Card Components -->
+  <section id="cards" class="section-digiprotect-alt">
+    <div class="container-digiprotect">
+      <h2 class="text-center mb-4">Card Components</h2>
+      <div class="grid grid-3" style="gap: 2rem;">
+        <div class="card-digiprotect">
+          <h4>Basic Card</h4>
+          <p>This is a basic card component with standard styling and hover effects.</p>
+          <a href="#" class="btn-digiprotect-primary">Learn More</a>
+        </div>
+        
+        <div class="card-digiprotect-feature">
+          <svg class="icon-digiprotect-xl" style="color: var(--accent-pink); margin-bottom: 1rem;">
+            <use href="#security-icon"></use>
+          </svg>
+          <h4>Feature Card</h4>
+          <p>Feature cards include special animations and enhanced visual effects for highlighting key features.</p>
+        </div>
+        
+        <div class="card-digiprotect">
+          <h4>Content Card</h4>
+          <p>Cards can contain various types of content including text, images, and interactive elements.</p>
+          <div style="margin-top: 1rem;">
+            <span class="badge-digiprotect badge-digiprotect-success">New</span>
+            <span class="badge-digiprotect badge-digiprotect-primary">Featured</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alert Components -->
+  <section class="section-digiprotect">
+    <div class="container-digiprotect">
+      <h2 class="text-center mb-4">Alert Components</h2>
+      <div style="max-width: 800px; margin: 0 auto;">
+        <div class="alert-digiprotect alert-digiprotect-success">
+          <strong>Success!</strong> Your file has been protected successfully.
+        </div>
+        <div class="alert-digiprotect alert-digiprotect-info">
+          <strong>Info:</strong> Your license will expire in 30 days.
+        </div>
+        <div class="alert-digiprotect alert-digiprotect-warning">
+          <strong>Warning:</strong> This action cannot be undone.
+        </div>
+        <div class="alert-digiprotect alert-digiprotect-danger">
+          <strong>Error:</strong> Failed to process your request.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form Components -->
+  <section class="section-digiprotect-alt">
+    <div class="container-digiprotect">
+      <h2 class="text-center mb-4">Form Components</h2>
+      <div class="form-digiprotect">
+        <div class="form-group-digiprotect">
+          <label class="form-label-digiprotect">Email Address</label>
+          <input type="email" class="form-control-digiprotect" placeholder="Enter your email">
+        </div>
+        <div class="form-group-digiprotect">
+          <label class="form-label-digiprotect">Password</label>
+          <input type="password" class="form-control-digiprotect" placeholder="Enter your password">
+        </div>
+        <div class="form-group-digiprotect">
+          <label class="form-label-digiprotect">Message</label>
+          <textarea class="form-control-digiprotect" rows="4" placeholder="Enter your message"></textarea>
+        </div>
+        <div class="text-center">
+          <button class="btn-digiprotect-primary">Submit Form</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Badge Components -->
+  <section class="section-digiprotect">
+    <div class="container-digiprotect">
+      <h2 class="text-center mb-4">Badge Components</h2>
+      <div class="text-center" style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+        <span class="badge-digiprotect badge-digiprotect-primary">
+          <svg class="icon-digiprotect-sm">
+            <use href="#security-icon"></use>
+          </svg>
+          Primary
+        </span>
+        <span class="badge-digiprotect badge-digiprotect-accent">
+          <svg class="icon-digiprotect-sm">
+            <use href="#trending-up-icon"></use>
+          </svg>
+          Accent
+        </span>
+        <span class="badge-digiprotect badge-digiprotect-success">
+          <svg class="icon-digiprotect-sm">
+            <use href="#optimization-icon"></use>
+          </svg>
+          Success
+        </span>
+        <span class="badge-digiprotect badge-digiprotect-warning">
+          <svg class="icon-digiprotect-sm">
+            <use href="#support-icon"></use>
+          </svg>
+          Warning
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Table Component -->
+  <section class="section-digiprotect-alt">
+    <div class="container-digiprotect">
+      <h2 class="text-center mb-4">Table Component</h2>
+      <div style="overflow-x: auto;">
+        <table class="table-digiprotect">
+          <thead>
+            <tr>
+              <th>File Name</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Downloads</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="d-flex align-items-center">
+                  <svg class="icon-digiprotect mr-2" style="color: #dc2626;">
+                    <use href="#content-icon"></use>
+                  </svg>
+                  document.pdf
+                </div>
+              </td>
+              <td>PDF Document</td>
+              <td><span class="badge-digiprotect badge-digiprotect-success">Active</span></td>
+              <td>125</td>
+              <td>
+                <a href="#" class="btn-digiprotect-secondary" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">View</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="d-flex align-items-center">
+                  <svg class="icon-digiprotect mr-2" style="color: #2563eb;">
+                    <use href="#content-icon"></use>
+                  </svg>
+                  video.mp4
+                </div>
+              </td>
+              <td>Video</td>
+              <td><span class="badge-digiprotect badge-digiprotect-warning">Pending</span></td>
+              <td>0</td>
+              <td>
+                <a href="#" class="btn-digiprotect-secondary" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">View</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Icon Showcase -->
+  <section class="section-digiprotect">
+    <div class="container-digiprotect">
+      <h2 class="text-center mb-4">Icon Library</h2>
+      <div class="grid grid-4" style="gap: 2rem;">
+        <div class="card-digiprotect text-center">
+          <svg class="icon-digiprotect-xl" style="color: var(--primary-blue);">
+            <use href="#security-icon"></use>
+          </svg>
+          <h5 class="mt-2">Security</h5>
+        </div>
+        <div class="card-digiprotect text-center">
+          <svg class="icon-digiprotect-xl" style="color: var(--accent-pink);">
+            <use href="#analytics-icon"></use>
+          </svg>
+          <h5 class="mt-2">Analytics</h5>
+        </div>
+        <div class="card-digiprotect text-center">
+          <svg class="icon-digiprotect-xl" style="color: var(--success-green);">
+            <use href="#optimization-icon"></use>
+          </svg>
+          <h5 class="mt-2">Optimization</h5>
+        </div>
+        <div class="card-digiprotect text-center">
+          <svg class="icon-digiprotect-xl" style="color: var(--warning-amber);">
+            <use href="#automation-icon"></use>
+          </svg>
+          <h5 class="mt-2">Automation</h5>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Component -->
+  <footer class="footer-digiprotect">
+    <div class="container-digiprotect">
+      <div class="text-center">
+        <h4>Digiproductprotector</h4>
+        <p>Ultimate Digital Product Protection</p>
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+          <p>&copy; 2025 Digiproductprotector. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<style>
+.mr-2 { margin-right: 0.5rem; }
+.mt-2 { margin-top: 0.5rem; }
+</style>
+
+{% endblock %}

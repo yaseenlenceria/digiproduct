@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(dir)",
+      "Bash(dir templates)",
+      "WebFetch(domain:adcreative.ai)",
+      "Bash(dir static)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
