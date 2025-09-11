@@ -5,7 +5,8 @@
       "Bash(dir)",
       "Bash(dir templates)",
       "WebFetch(domain:adcreative.ai)",
-      "Bash(dir static)"
+      "Bash(dir static)",
+      "Bash(pip install:*)"
     ],
     "deny": [],
     "ask": []
