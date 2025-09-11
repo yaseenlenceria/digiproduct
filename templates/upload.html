@@ -13,7 +13,7 @@
             </div>
             
             <div class="card-body">
-                <form method="POST" action="{{ url_for('license.create_license') }}" enctype="multipart/form-data">
+                <form method="POST" action="{{ url_for('create_license') }}" enctype="multipart/form-data">
                     <!-- File Upload Section -->
                     <div class="mb-4">
                         <h5 class="card-subtitle mb-3">
@@ -94,7 +94,7 @@
 
                     <!-- Submit Button -->
                     <div class="d-flex justify-content-between">
-                        <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
                             <i class="bi bi-arrow-left"></i> Back to Dashboard
                         </a>
                         <button type="submit" class="btn btn-primary">
